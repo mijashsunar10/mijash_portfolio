@@ -109,16 +109,17 @@ const sites = [
 // The order of the Work page.
 export const projects = [...featured, ...sites, ...otherProjects];
 
-// The Work page shows one of these per scroll, up to 8 cards each.
+// The Work page: 8 cards per scroll, in this order. What has no website picture comes last.
 const inCategory = (...names) => projects.filter((p) => names.includes(p.category));
-const schools = inCategory('Education');
+const main = projects.filter((p) => ['splitgrid', 'topx'].includes(p.id));
+const ordered = [...main, ...inCategory('Business'), ...inCategory('Education'), ...inCategory('Healthcare', 'Personal').filter((p) => shot(p.id))];
+const workOrder = [...ordered, ...projects.filter((p) => !ordered.includes(p))];
 export const workPages = [
-  { title: 'Platforms and training', list: inCategory('Platforms', 'Training') },
-  { title: 'Business websites', list: inCategory('Business') },
-  { title: 'Schools and academies', list: schools.slice(0, 8) },
-  { title: 'More schools', list: schools.slice(8) },
-  { title: 'Healthcare and personal', list: inCategory('Healthcare', 'Personal') },
-];
+  'Platforms and business websites',
+  'Schools and academies',
+  'Schools, healthcare and personal',
+  'More projects and training',
+].map((title, i) => ({ title, list: workOrder.slice(i * 8, i * 8 + 8) }));
 
 export const experience = [
   {
