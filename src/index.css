@@ -12,12 +12,21 @@
   --purple-glow: rgba(124, 92, 255, 0.3);
   --blue: #3b82f6;
   --ink: #f2f3ef;
-  --ink-dim: #8a9291;
+  --ink-soft: #cdd2cf;
+  --ink-dim: #9ba3a1;
+  --surface: #111415;
+  --panel: rgba(17, 20, 22, 0.72);
+  --grid: rgba(255, 255, 255, 0.035);
+  --glow: 0.2;
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --emerald-hover: #4be3b5;
+  --error: #ff8a80;
   --glass: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.09);
   --glass-hover: rgba(255, 255, 255, 0.08);
   --bg-header: rgba(8, 9, 10, 0.7);
   --cta-text: #04120c;
+  --solid: #111517;
 
   --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Space Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -27,19 +36,28 @@
 [data-theme='light'] {
   --bg: #f3f5f3;
   --bg2: #e4e7e5;
-  --emerald: #0b9e71;
+  --emerald: #087a56;
   --emerald-dim: #d1f7eb;
   --emerald-glow: rgba(11, 158, 113, 0.15);
   --purple: #6343e3;
   --purple-glow: rgba(99, 67, 227, 0.12);
   --blue: #1d4ed8;
   --ink: #0d0f0e;
-  --ink-dim: #5c6463;
+  --ink-soft: #323837;
+  --ink-dim: #59615f;
+  --surface: #ffffff;
+  --panel: rgba(255, 255, 255, 0.78);
+  --grid: rgba(0, 0, 0, 0.05);
+  --glow: 0.16;
+  --line-strong: rgba(0, 0, 0, 0.24);
+  --emerald-hover: #076547;
+  --error: #b3261e;
   --glass: rgba(0, 0, 0, 0.03);
   --glass-border: rgba(0, 0, 0, 0.08);
   --glass-hover: rgba(0, 0, 0, 0.05);
   --bg-header: rgba(243, 245, 243, 0.7);
   --cta-text: #ffffff;
+  --solid: #ffffff;
 }
 
 *, *::before, *::after {
@@ -48,23 +66,18 @@
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
+body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 17px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-#root {
-  width: 100%;
-  height: 100%;
-  position: fixed;
-  inset: 0;
+body.cv-open {
+  overflow: hidden;
 }
 
 a {
@@ -80,16 +93,4 @@ a:hover {
 ::selection {
   background: rgba(31, 217, 160, 0.25);
   color: var(--ink);
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 3px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--emerald-dim);
-  border-radius: 4px;
 }
