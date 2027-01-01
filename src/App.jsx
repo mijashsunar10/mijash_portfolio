@@ -10,7 +10,7 @@ import Contact from './components/Contact';
 import Starfield from './components/Starfield';
 import Drop from './components/Drop';
 import Intro from './components/Intro';
-import MSLogo from './components/MSLogo';
+import MSLogo from './components/MSLogo';        
 import ResumeModal from './components/ResumeModal';
 import { experience, workPages } from './data/site';
 import { still, toggleMotion } from './motion';
